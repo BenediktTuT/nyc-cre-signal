@@ -1,0 +1,632 @@
+[
+  {
+    "submarket": "GREENWICH VILLAGE-WEST",
+    "asset_class": "multifamily",
+    "score": -1.0,
+    "confidence": 1.0,
+    "drivers": {
+      "n_sales": 23,
+      "median_premium_vs_comps": 0.5537,
+      "median_ppsf": 1343.0,
+      "median_comp_ppsf": 858.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "TRIBECA",
+    "asset_class": "multifamily",
+    "score": -1.0,
+    "confidence": 1.0,
+    "drivers": {
+      "n_sales": 23,
+      "median_premium_vs_comps": 0.412,
+      "median_ppsf": 5.0,
+      "median_comp_ppsf": 4.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "WASHINGTON HEIGHTS LOWER",
+    "asset_class": "multifamily",
+    "score": 1.0,
+    "confidence": 1.0,
+    "drivers": {
+      "n_sales": 23,
+      "median_premium_vs_comps": -0.9514,
+      "median_ppsf": 4.0,
+      "median_comp_ppsf": 127.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "HARLEM-EAST",
+    "asset_class": "multifamily",
+    "score": 1.0,
+    "confidence": 0.8,
+    "drivers": {
+      "n_sales": 16,
+      "median_premium_vs_comps": -0.3948,
+      "median_ppsf": 195.0,
+      "median_comp_ppsf": 349.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "UPPER EAST SIDE (79-96)",
+    "asset_class": "small_residential",
+    "score": -0.776,
+    "confidence": 1.0,
+    "drivers": {
+      "n_sales": 24,
+      "median_premium_vs_comps": 0.194,
+      "median_ppsf": 2333.0,
+      "median_comp_ppsf": 2059.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "SOHO",
+    "asset_class": "multifamily",
+    "score": -1.0,
+    "confidence": 0.65,
+    "drivers": {
+      "n_sales": 13,
+      "median_premium_vs_comps": 3.1231,
+      "median_ppsf": 142.0,
+      "median_comp_ppsf": 78.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "UPPER WEST SIDE (59-79)",
+    "asset_class": "multifamily",
+    "score": -1.0,
+    "confidence": 0.6,
+    "drivers": {
+      "n_sales": 12,
+      "median_premium_vs_comps": 0.4493,
+      "median_ppsf": 567.0,
+      "median_comp_ppsf": 418.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "UPPER EAST SIDE (79-96)",
+    "asset_class": "multifamily",
+    "score": -0.561,
+    "confidence": 0.9,
+    "drivers": {
+      "n_sales": 18,
+      "median_premium_vs_comps": 0.1403,
+      "median_ppsf": 580.0,
+      "median_comp_ppsf": 548.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "LOWER EAST SIDE",
+    "asset_class": "multifamily",
+    "score": -0.775,
+    "confidence": 0.65,
+    "drivers": {
+      "n_sales": 13,
+      "median_premium_vs_comps": 0.1937,
+      "median_ppsf": 594.0,
+      "median_comp_ppsf": 565.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "MURRAY HILL",
+    "asset_class": "multifamily",
+    "score": -1.0,
+    "confidence": 0.5,
+    "drivers": {
+      "n_sales": 10,
+      "median_premium_vs_comps": 0.4129,
+      "median_ppsf": 967.0,
+      "median_comp_ppsf": 697.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "SOHO",
+    "asset_class": "office",
+    "score": 1.0,
+    "confidence": 0.5,
+    "drivers": {
+      "n_sales": 10,
+      "median_premium_vs_comps": -0.3437,
+      "median_ppsf": 782.0,
+      "median_comp_ppsf": 1203.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "HARLEM-UPPER",
+    "asset_class": "multifamily",
+    "score": -0.461,
+    "confidence": 1.0,
+    "drivers": {
+      "n_sales": 25,
+      "median_premium_vs_comps": 0.1153,
+      "median_ppsf": 263.0,
+      "median_comp_ppsf": 237.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "GRAMERCY",
+    "asset_class": "multifamily",
+    "score": -1.0,
+    "confidence": 0.45,
+    "drivers": {
+      "n_sales": 9,
+      "median_premium_vs_comps": 1.0816,
+      "median_ppsf": 1026.0,
+      "median_comp_ppsf": 547.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "UPPER EAST SIDE (59-79)",
+    "asset_class": "multifamily",
+    "score": 0.484,
+    "confidence": 0.9,
+    "drivers": {
+      "n_sales": 18,
+      "median_premium_vs_comps": -0.121,
+      "median_ppsf": 677.0,
+      "median_comp_ppsf": 796.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "HARLEM-CENTRAL",
+    "asset_class": "multifamily",
+    "score": -0.413,
+    "confidence": 1.0,
+    "drivers": {
+      "n_sales": 42,
+      "median_premium_vs_comps": 0.1032,
+      "median_ppsf": 55.0,
+      "median_comp_ppsf": 55.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "INWOOD",
+    "asset_class": "multifamily",
+    "score": 1.0,
+    "confidence": 0.4,
+    "drivers": {
+      "n_sales": 8,
+      "median_premium_vs_comps": -0.4419,
+      "median_ppsf": 78.0,
+      "median_comp_ppsf": 321.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "FASHION",
+    "asset_class": "office",
+    "score": 0.39,
+    "confidence": 0.95,
+    "drivers": {
+      "n_sales": 19,
+      "median_premium_vs_comps": -0.0974,
+      "median_ppsf": 282.0,
+      "median_comp_ppsf": 312.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "ALPHABET CITY",
+    "asset_class": "multifamily",
+    "score": -1.0,
+    "confidence": 0.35,
+    "drivers": {
+      "n_sales": 7,
+      "median_premium_vs_comps": 0.3653,
+      "median_ppsf": 572.0,
+      "median_comp_ppsf": 553.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "MIDTOWN WEST",
+    "asset_class": "office",
+    "score": -1.0,
+    "confidence": 0.35,
+    "drivers": {
+      "n_sales": 7,
+      "median_premium_vs_comps": 1.3811,
+      "median_ppsf": 627.0,
+      "median_comp_ppsf": 241.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "UPPER WEST SIDE (79-96)",
+    "asset_class": "small_residential",
+    "score": -0.63,
+    "confidence": 0.5,
+    "drivers": {
+      "n_sales": 10,
+      "median_premium_vs_comps": 0.1576,
+      "median_ppsf": 1610.0,
+      "median_comp_ppsf": 1392.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "MIDTOWN CBD",
+    "asset_class": "office",
+    "score": -0.613,
+    "confidence": 0.5,
+    "drivers": {
+      "n_sales": 10,
+      "median_premium_vs_comps": 0.1532,
+      "median_ppsf": 599.0,
+      "median_comp_ppsf": 492.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "FLATIRON",
+    "asset_class": "office",
+    "score": -1.0,
+    "confidence": 0.3,
+    "drivers": {
+      "n_sales": 6,
+      "median_premium_vs_comps": 1.1046,
+      "median_ppsf": 365.0,
+      "median_comp_ppsf": 216.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "GREENWICH VILLAGE-CENTRAL",
+    "asset_class": "small_residential",
+    "score": -1.0,
+    "confidence": 0.3,
+    "drivers": {
+      "n_sales": 6,
+      "median_premium_vs_comps": 1.1159,
+      "median_ppsf": 3143.0,
+      "median_comp_ppsf": 1342.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "HARLEM-EAST",
+    "asset_class": "small_residential",
+    "score": 1.0,
+    "confidence": 0.3,
+    "drivers": {
+      "n_sales": 6,
+      "median_premium_vs_comps": -0.3056,
+      "median_ppsf": 544.0,
+      "median_comp_ppsf": 928.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "TRIBECA",
+    "asset_class": "retail",
+    "score": -1.0,
+    "confidence": 0.3,
+    "drivers": {
+      "n_sales": 6,
+      "median_premium_vs_comps": 0.7278,
+      "median_ppsf": 1454.0,
+      "median_comp_ppsf": 931.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "WASHINGTON HEIGHTS LOWER",
+    "asset_class": "small_residential",
+    "score": 1.0,
+    "confidence": 0.3,
+    "drivers": {
+      "n_sales": 6,
+      "median_premium_vs_comps": -0.5634,
+      "median_ppsf": 482.0,
+      "median_comp_ppsf": 1347.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "GREENWICH VILLAGE-CENTRAL",
+    "asset_class": "multifamily",
+    "score": -0.573,
+    "confidence": 0.45,
+    "drivers": {
+      "n_sales": 9,
+      "median_premium_vs_comps": 0.1433,
+      "median_ppsf": 779.0,
+      "median_comp_ppsf": 703.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "CHELSEA",
+    "asset_class": "small_residential",
+    "score": -0.51,
+    "confidence": 0.5,
+    "drivers": {
+      "n_sales": 10,
+      "median_premium_vs_comps": 0.1275,
+      "median_ppsf": 1623.0,
+      "median_comp_ppsf": 1667.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "CLINTON",
+    "asset_class": "multifamily",
+    "score": -0.564,
+    "confidence": 0.45,
+    "drivers": {
+      "n_sales": 9,
+      "median_premium_vs_comps": 0.1411,
+      "median_ppsf": 480.0,
+      "median_comp_ppsf": 450.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "CHELSEA",
+    "asset_class": "office",
+    "score": -1.0,
+    "confidence": 0.25,
+    "drivers": {
+      "n_sales": 5,
+      "median_premium_vs_comps": 0.8507,
+      "median_ppsf": 665.0,
+      "median_comp_ppsf": 361.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "CHINATOWN",
+    "asset_class": "multifamily",
+    "score": 1.0,
+    "confidence": 0.25,
+    "drivers": {
+      "n_sales": 5,
+      "median_premium_vs_comps": -0.3942,
+      "median_ppsf": 234.0,
+      "median_comp_ppsf": 405.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "HARLEM-CENTRAL",
+    "asset_class": "other",
+    "score": 1.0,
+    "confidence": 0.25,
+    "drivers": {
+      "n_sales": 5,
+      "median_premium_vs_comps": -0.6159,
+      "median_ppsf": 176.0,
+      "median_comp_ppsf": 459.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "HARLEM-CENTRAL",
+    "asset_class": "retail",
+    "score": 1.0,
+    "confidence": 0.25,
+    "drivers": {
+      "n_sales": 5,
+      "median_premium_vs_comps": -0.5278,
+      "median_ppsf": 555.0,
+      "median_comp_ppsf": 1179.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "UPPER EAST SIDE (59-79)",
+    "asset_class": "hotel",
+    "score": 1.0,
+    "confidence": 0.25,
+    "drivers": {
+      "n_sales": 5,
+      "median_premium_vs_comps": -0.951,
+      "median_ppsf": 8.0,
+      "median_comp_ppsf": 399.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "GREENWICH VILLAGE-WEST",
+    "asset_class": "small_residential",
+    "score": -0.242,
+    "confidence": 1.0,
+    "drivers": {
+      "n_sales": 31,
+      "median_premium_vs_comps": 0.0604,
+      "median_ppsf": 3130.0,
+      "median_comp_ppsf": 3129.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "UPPER EAST SIDE (59-79)",
+    "asset_class": "small_residential",
+    "score": 0.231,
+    "confidence": 1.0,
+    "drivers": {
+      "n_sales": 37,
+      "median_premium_vs_comps": -0.0577,
+      "median_ppsf": 1764.0,
+      "median_comp_ppsf": 1777.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "HARLEM-UPPER",
+    "asset_class": "small_residential",
+    "score": -0.367,
+    "confidence": 0.6,
+    "drivers": {
+      "n_sales": 12,
+      "median_premium_vs_comps": 0.0918,
+      "median_ppsf": 634.0,
+      "median_comp_ppsf": 568.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "CHELSEA",
+    "asset_class": "multifamily",
+    "score": 0.43,
+    "confidence": 0.45,
+    "drivers": {
+      "n_sales": 9,
+      "median_premium_vs_comps": -0.1075,
+      "median_ppsf": 991.0,
+      "median_comp_ppsf": 1079.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "HARLEM-WEST",
+    "asset_class": "multifamily",
+    "score": 0.567,
+    "confidence": 0.3,
+    "drivers": {
+      "n_sales": 6,
+      "median_premium_vs_comps": -0.1416,
+      "median_ppsf": 14.0,
+      "median_comp_ppsf": 14.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "UPPER WEST SIDE (59-79)",
+    "asset_class": "small_residential",
+    "score": -0.286,
+    "confidence": 0.5,
+    "drivers": {
+      "n_sales": 10,
+      "median_premium_vs_comps": 0.0715,
+      "median_ppsf": 1156.0,
+      "median_comp_ppsf": 1117.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "MIDTOWN EAST",
+    "asset_class": "small_residential",
+    "score": 0.47,
+    "confidence": 0.25,
+    "drivers": {
+      "n_sales": 5,
+      "median_premium_vs_comps": -0.1175,
+      "median_ppsf": 1306.0,
+      "median_comp_ppsf": 1102.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "WASHINGTON HEIGHTS UPPER",
+    "asset_class": "multifamily",
+    "score": 0.128,
+    "confidence": 0.5,
+    "drivers": {
+      "n_sales": 10,
+      "median_premium_vs_comps": -0.0321,
+      "median_ppsf": 162.0,
+      "median_comp_ppsf": 165.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "HARLEM-CENTRAL",
+    "asset_class": "small_residential",
+    "score": 0.039,
+    "confidence": 1.0,
+    "drivers": {
+      "n_sales": 39,
+      "median_premium_vs_comps": -0.0098,
+      "median_ppsf": 616.0,
+      "median_comp_ppsf": 629.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "EAST VILLAGE",
+    "asset_class": "multifamily",
+    "score": -0.056,
+    "confidence": 0.65,
+    "drivers": {
+      "n_sales": 13,
+      "median_premium_vs_comps": 0.0139,
+      "median_ppsf": 805.0,
+      "median_comp_ppsf": 794.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  },
+  {
+    "submarket": "UPPER WEST SIDE (79-96)",
+    "asset_class": "multifamily",
+    "score": -0.015,
+    "confidence": 1.0,
+    "drivers": {
+      "n_sales": 24,
+      "median_premium_vs_comps": 0.0038,
+      "median_ppsf": 591.0,
+      "median_comp_ppsf": 591.0
+    },
+    "as_of": "2025-12-31",
+    "model": "comps_v0"
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "as_of": "2025-12-31",
+  "test_from": "2025-01-01",
+  "comps": {
+    "coverage": 1.0,
+    "n_scored": 766,
+    "median_ape": 0.4578,
+    "within_10pct": 0.099,
+    "within_20pct": 0.227
+  },
+  "naive": {
+    "coverage": 1.0,
+    "n_scored": 766,
+    "median_ape": 0.5947,
+    "within_10pct": 0.091,
+    "within_20pct": 0.185
+  },
+  "by_asset_class": {
+    "condo_coop": {
+      "coverage": 1.0,
+      "n_scored": 4,
+      "median_ape": 0.4648,
+      "within_10pct": 0.0,
+      "within_20pct": 0.0
+    },
+    "hotel": {
+      "coverage": 1.0,
+      "n_scored": 18,
+      "median_ape": 0.6913,
+      "within_10pct": 0.111,
+      "within_20pct": 0.222
+    },
+    "industrial": {
+      "coverage": 1.0,
+      "n_scored": 14,
+      "median_ape": 0.6001,
+      "within_10pct": 0.0,
+      "within_20pct": 0.286
+    },
+    "multifamily": {
+      "coverage": 1.0,
+      "n_scored": 371,
+      "median_ape": 0.5885,
+      "within_10pct": 0.081,
+      "within_20pct": 0.154
+    },
+    "office": {
+      "coverage": 1.0,
+      "n_scored": 80,
+      "median_ape": 0.4829,
+      "within_10pct": 0.075,
+      "within_20pct": 0.2
+    },
+    "other": {
+      "coverage": 1.0,
+      "n_scored": 19,
+      "median_ape": 0.612,
+      "within_10pct": 0.053,
+      "within_20pct": 0.211
+    },
+    "retail": {
+      "coverage": 1.0,
+      "n_scored": 41,
+      "median_ape": 0.5851,
+      "within_10pct": 0.195,
+      "within_20pct": 0.293
+    },
+    "small_residential": {
+      "coverage": 1.0,
+      "n_scored": 219,
+      "median_ape": 0.2758,
+      "within_10pct": 0.132,
+      "within_20pct": 0.352
+    }
+  }
+}
