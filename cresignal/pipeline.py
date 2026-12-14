@@ -20,7 +20,7 @@ def main(refresh: bool = False) -> None:
     if refresh or not (RAW / "dof_sales.csv").exists() or not (RAW / "pluto.csv").exists():
         dataset.fetch_all(os.environ.get("NYC_APP_TOKEN"))
 
-    sales, slog = clean.clean_sales(pd.read_csv(RAW / "dof_sales.csv", dtype=str))
+    sales, slog = clean.clean_sales(pd.read_csv(RAW / "dof_sales.csv", dtype=str), fit_before=TEST_FROM)
     pluto, plog = clean.clean_pluto(pd.read_csv(RAW / "pluto.csv", dtype=str))
     df, jlog = clean.join_pluto(sales, pluto)
     INTERIM.mkdir(parents=True, exist_ok=True)

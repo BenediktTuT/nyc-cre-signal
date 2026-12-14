@@ -15,6 +15,7 @@ ASSET_CLASSES = [("OFFICE", "office"), ("LOFT", "office"), ("STORE", "retail"), 
                  ("CONDO", "condo_coop"), ("COOP", "condo_coop")]
 
 NOMINAL_PRICE = 10_000  # below this it's a deed transfer, not a market sale
+MIN_PPSF = 100  # no Manhattan building trades this low at market; these are partial interests or bad sqft
 
 
 def to_num(s: pd.Series) -> pd.Series:
@@ -35,7 +36,8 @@ def asset_class(category: str) -> str:
     return "other"
 
 
-def clean_sales(raw: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
+def clean_sales(raw: pd.DataFrame, fit_before: str | None = None) -> tuple[pd.DataFrame, list[dict]]:
+    """fit_before: only sales before this date set the outlier cutoffs (keeps the test period unseen)."""
     log = []
 
     def note(check, mask, action):
@@ -82,15 +84,20 @@ def clean_sales(raw: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
 
     df["ppsf"] = (df["sale_price"] / df["gross_square_feet"]).where(~no_sqft & ~nominal)
 
-    valid = df["ppsf"].notna() & ~portfolio
-    q = df[valid].groupby("asset_class")["ppsf"].quantile([0.01, 0.99]).unstack()
+    too_cheap = df["ppsf"] < MIN_PPSF
+    note(f"under ${MIN_PPSF}/sqft", too_cheap & ~portfolio, "excluded")
+    df["flag_too_cheap"] = too_cheap
+
+    valid = df["ppsf"].notna() & ~portfolio & ~too_cheap
+    ref = valid if fit_before is None else valid & (df["sale_date"] < pd.Timestamp(fit_before))
+    q = df[ref].groupby("asset_class")["ppsf"].quantile([0.01, 0.99]).unstack()
     lo = df["asset_class"].map(q[0.01]) if len(q) else pd.Series(float("nan"), index=df.index)
     hi = df["asset_class"].map(q[0.99]) if len(q) else pd.Series(float("nan"), index=df.index)
     outlier = valid & ((df["ppsf"] < lo) | (df["ppsf"] > hi))
     note("$/sqft outside p1-p99 of asset class", outlier, "excluded")
     df["flag_outlier"] = outlier
 
-    df["valuation_ok"] = df["ppsf"].notna() & ~df["flag_portfolio"] & ~df["flag_outlier"]
+    df["valuation_ok"] = valid & ~outlier
     log.append({"check": "usable for $/sqft", "rows": int(df["valuation_ok"].sum()),
                 "action": f"{df['valuation_ok'].mean():.1%} of rows"})
     return df, log
