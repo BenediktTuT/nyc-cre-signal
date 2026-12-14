@@ -15,7 +15,7 @@ def _trailing_median(dates: np.ndarray, ppsf: np.ndarray, t):
 
 
 def comps_predict(df: pd.DataFrame, test_from: str) -> pd.DataFrame:
-    v = df[df["valuation_ok"]].sort_values("sale_date").reset_index(drop=True)
+    v = df[df["valuation_ok"]].sort_values("sale_date")
     test = v[v["sale_date"] >= pd.Timestamp(test_from)].copy()
     test["comp_ppsf"], test["n_comps"], test["comp_level"] = np.nan, 0, ""
 
@@ -58,22 +58,33 @@ def metrics(ape: pd.Series, n_total: int) -> dict:
 
 
 def build_signal(pred: pd.DataFrame, as_of: str, min_sales: int = 5) -> list[dict]:
-    # score > 0: trades clearing below trailing comps, < 0: above
+    """Neighborhood x asset class premium vs trailing comps, shrunk toward zero by how noisy it is
+    (empirical Bayes). score > 0: trades clearing below comps, < 0: above."""
+    p = pred.dropna(subset=["premium"]).copy()
+    p["log_prem"] = np.log1p(p["premium"])
+    g = p.groupby(["neighborhood", "asset_class"])["log_prem"].agg(["mean", "var", "size"])
+    g = g[g["size"] >= min_sales]
+    if g.empty:
+        return []
+    within = float((g["var"].fillna(0) * (g["size"] - 1)).sum() / (g["size"] - 1).sum())  # pooled sale-level noise
+    se2 = within / g["size"]                                  # noise in each group's mean
+    tau2 = max(float(g["mean"].var() - se2.mean()), 1e-4)   # real spread between groups
+    g["weight"] = tau2 / (tau2 + se2)
+    g["shrunk"] = g["weight"] * g["mean"]
 
     out = []
-    p = pred.dropna(subset=["premium"])
-    for (nb, ac), g in p.groupby(["neighborhood", "asset_class"]):
-        if len(g) < min_sales:
-            continue
-        prem = float(g["premium"].median())
+    for (nb, ac), r in g.iterrows():
+        sub = p[(p["neighborhood"] == nb) & (p["asset_class"] == ac)]
+        prem = float(np.expm1(r["shrunk"]))
         out.append({
             "submarket": nb, "asset_class": ac,
             "score": round(float(np.clip(-prem / 0.25, -1, 1)), 3),
-            "confidence": round(min(1.0, len(g) / 20), 2),
-            "drivers": {"n_sales": int(len(g)), "median_premium_vs_comps": round(prem, 4),
-                        "median_ppsf": round(float(g["ppsf"].median()), 0),
-                        "median_comp_ppsf": round(float(g["comp_ppsf"].median()), 0)},
-            "as_of": as_of, "model": "comps_v0",
+            "confidence": round(float(r["weight"]), 2),
+            "drivers": {"n_sales": int(r["size"]), "raw_premium_vs_comps": round(float(np.expm1(r["mean"])), 4),
+                        "shrunk_premium": round(prem, 4),
+                        "median_ppsf": round(float(sub["ppsf"].median()), 0),
+                        "median_comp_ppsf": round(float(sub["comp_ppsf"].median()), 0)},
+            "as_of": as_of, "model": "comps_v1",
         })
     return sorted(out, key=lambda s: -abs(s["score"]) * s["confidence"])
 

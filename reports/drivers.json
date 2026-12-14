@@ -1,0 +1,26 @@
+{
+  "location":{
+    "mean_abs_log":0.264,
+    "approx_pct":30.2
+  },
+  "use":{
+    "mean_abs_log":0.159,
+    "approx_pct":17.3
+  },
+  "size":{
+    "mean_abs_log":0.146,
+    "approx_pct":15.7
+  },
+  "recent comps":{
+    "mean_abs_log":0.122,
+    "approx_pct":13.0
+  },
+  "time":{
+    "mean_abs_log":0.102,
+    "approx_pct":10.7
+  },
+  "age":{
+    "mean_abs_log":0.031,
+    "approx_pct":3.2
+  }
+}
