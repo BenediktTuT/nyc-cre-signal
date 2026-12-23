@@ -6,7 +6,7 @@ First piece: valuation. DOF sales 2016-2025 joined to PLUTO lot data, a sales va
 
 ## Results (2025 holdout)
 
-Trained on 2016-2023, model size picked on 2024, refit on 2016-2024, scored once on 627 market sales from 2025.
+Trained on 2016-2023, model size picked on 2024, refit on 2016-2024, scored on 627 market sales from 2025. The $100/sqft floor below was set after a first look at 2025, so this isn't a fully blind test.
 
 | model | median abs % error | within 10% | within 20% | median ratio | COD | PRD |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -47,7 +47,7 @@ Most Manhattan sale records can't be used to price a building per square foot:
 | under $100/sqft (partial interests, wrong sqft) | 1,752 |
 | usable for $/sqft | 11,815 (6.4%) |
 
-Checks overlap, so rows don't add up. The $10k floor alone misses a lot. 12% of the sales that passed it were below $100/sqft, down to $3/sqft, such as a 185,000 sqft office building recorded at $1.1M. Leaving those in pushed the model error from 28% to 39%. Outlier cutoffs are fit on pre-2025 sales only. Full table in `reports/data_quality.md`.
+Checks overlap, so rows don't add up. The $10k floor alone misses a lot. 12% of the sales that passed it were below $100/sqft, down to $3/sqft, such as a 185,000 sqft office building recorded at $1.1M. Outlier cutoffs are fit on pre-2025 sales only. Full table in `reports/data_quality.md`.
 
 ## Limitations
 
