@@ -84,11 +84,16 @@ def clean_sales(raw: pd.DataFrame, fit_before: str | None = None) -> tuple[pd.Da
 
     df["ppsf"] = (df["sale_price"] / df["gross_square_feet"]).where(~no_sqft & ~nominal)
 
+    # a unit isn't a building. nearly all with sqft are from 2018, other years leave it blank
+    unit = (to_num(df["lot"]) >= 1001) | df["building_class_category"].str.contains("CONDO", case=False, na=False)
+    note("condo unit with sqft", unit & df["ppsf"].notna() & ~portfolio, "excluded")
+    df["flag_condo_unit"] = unit
+
     too_cheap = df["ppsf"] < MIN_PPSF
-    note(f"under ${MIN_PPSF}/sqft", too_cheap & ~portfolio, "excluded")
+    note(f"under ${MIN_PPSF}/sqft", too_cheap & ~portfolio & ~unit, "excluded")
     df["flag_too_cheap"] = too_cheap
 
-    valid = df["ppsf"].notna() & ~portfolio & ~too_cheap
+    valid = df["ppsf"].notna() & ~portfolio & ~unit & ~too_cheap
     ref = valid if fit_before is None else valid & (df["sale_date"] < pd.Timestamp(fit_before))
     q = df[ref].groupby("asset_class")["ppsf"].quantile([0.01, 0.99]).unstack()
     lo = df["asset_class"].map(q[0.01]) if len(q) else pd.Series(float("nan"), index=df.index)

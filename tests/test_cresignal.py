@@ -66,6 +66,20 @@ class TestClean(unittest.TestCase):
         bad = self.df[self.df["bbl"].isin(["1013000901", "1013001205", "1013000950", "1013000951"])]
         self.assertFalse(bad["valuation_ok"].any())
 
+    def test_condo_units_with_sqft_excluded(self):
+        # same building sales, plus one apartment (unit lot) and one store condo on a normal lot number
+        row = self.raw.iloc[0].to_dict()
+        extra = pd.DataFrame([
+            {**row, "lot": "1301", "bbl": "1013001301", "gross_square_feet": "800", "sale_price": "1200000",
+             "building_class_category": "13 CONDOS - ELEVATOR APARTMENTS"},
+            {**row, "lot": "802", "bbl": "1013000802", "gross_square_feet": "2500", "sale_price": "4000000",
+             "building_class_category": "46 CONDO STORE BUILDINGS"}])
+        df, _ = clean.clean_sales(pd.concat([self.raw, extra], ignore_index=True))
+        units = df[df["bbl"].isin(["1013001301", "1013000802"])]
+        self.assertEqual(len(units), 2)
+        self.assertFalse(units["valuation_ok"].any())
+        self.assertEqual(df["valuation_ok"].sum(), self.df["valuation_ok"].sum())
+
     def test_asset_class_order(self):
         self.assertEqual(clean.asset_class("43 CONDO OFFICE BUILDINGS"), "office")
         self.assertEqual(clean.asset_class("13 CONDOS - ELEVATOR APARTMENTS"), "condo_coop")
