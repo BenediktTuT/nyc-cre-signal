@@ -34,6 +34,12 @@ The assessed value run is reported separately on purpose. PLUTO carries the curr
 
 Grouped Shapley values over the 2025 test sales: for each sale, how far each group of features moves the predicted $/sqft away from the average prediction. Computed exactly over the 6 groups against a background of 50 training sales.
 
+## Does the neighborhood signal predict anything?
+
+`valuation_signal.json` says where last year's sales cleared against their trailing comps. That describes the past year. As a forecast it's close to useless: over 2017-2024 the rank correlation with the next year's price change is 0.12 (95% interval 0.01 to 0.21).
+
+The obvious way to test it gives 0.33, and most of that is an artifact. An unlucky low year scores as "below comps" and makes the next year look like a recovery. `backtest.py` splits each year's sales in half, scores one half and measures the change from the other, so the same luck can't show up on both sides.
+
 ## Sales validation
 
 Most Manhattan sale records can't be used to price a building per square foot:
@@ -64,18 +70,20 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 make baseline                 # download, clean, comps baseline, signal
 make model                    # gradient boosting, ratio study, drivers
+make backtest                 # signal vs next-year prices
+make export                   # dashboard.json and city.bin for the web page
 make test
 ```
 
 ## Layout
 
 ```
-cresignal/              dataset.py, clean.py, pipeline.py
-cresignal/modeling/     baseline.py, features.py, gbm.py, metrics.py, explain.py
+cresignal/              dataset.py, clean.py, pipeline.py, city.py, export.py
+cresignal/modeling/     baseline.py, features.py, gbm.py, metrics.py, explain.py, backtest.py
 data/raw/               API downloads (not committed)
 data/interim/           cleaned sales, test predictions (not committed)
-data/processed/         valuation_signal.json
-reports/                data_quality.md, baseline.json, model.json, drivers.json, figures/
+data/processed/         valuation_signal.json, dashboard.json, city.bin
+reports/                data_quality.md, baseline.json, model.json, drivers.json, backtest.json, figures/
 notebooks/              exploration
 ```
 
