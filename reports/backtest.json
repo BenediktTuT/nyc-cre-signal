@@ -1,0 +1,14 @@
+{
+  "years": [
+    2017,
+    2024
+  ],
+  "splits": 20,
+  "groups_per_split": 142,
+  "rank_corr": 0.116,
+  "ci95": [
+    0.005,
+    0.211
+  ],
+  "rank_corr_naive": 0.332
+}
