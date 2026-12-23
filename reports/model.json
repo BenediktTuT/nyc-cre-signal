@@ -1,21 +1,21 @@
 {
   "test_from": "2025-01-01",
   "val_from": "2024-01-01",
-  "n_test": 627,
+  "n_test": 623,
   "trees": {
-    "gbm": 265,
-    "gbm_with_assessment": 143
+    "gbm": 153,
+    "gbm_with_assessment": 177
   },
   "comps": {
     "all": {
-      "n": 625,
-      "median_ape": 0.3418,
-      "ppe10": 0.131,
-      "ppe20": 0.298,
-      "median_ratio": 0.979,
-      "cod": 59.8,
-      "prd": 1.217,
-      "prb": -0.04
+      "n": 623,
+      "median_ape": 0.3346,
+      "ppe10": 0.132,
+      "ppe20": 0.299,
+      "median_ratio": 0.98,
+      "cod": 59.7,
+      "prd": 1.218,
+      "prb": -0.041
     },
     "hotel": {
       "n": 12,
@@ -90,166 +90,166 @@
   },
   "gbm": {
     "all": {
-      "n": 627,
-      "median_ape": 0.2836,
-      "ppe10": 0.185,
-      "ppe20": 0.376,
-      "median_ratio": 0.955,
-      "cod": 45.4,
-      "prd": 1.276,
-      "prb": -0.063
+      "n": 623,
+      "median_ape": 0.2823,
+      "ppe10": 0.199,
+      "ppe20": 0.369,
+      "median_ratio": 0.986,
+      "cod": 45.1,
+      "prd": 1.248,
+      "prb": -0.067
     },
     "hotel": {
       "n": 12,
-      "median_ape": 0.3567,
-      "ppe10": 0.167,
+      "median_ape": 0.311,
+      "ppe10": 0.083,
       "ppe20": 0.25,
-      "median_ratio": 0.941,
-      "cod": 39.9,
-      "prd": 1.303,
-      "prb": -0.171
+      "median_ratio": 1.079,
+      "cod": 32.1,
+      "prd": 1.18,
+      "prb": -0.124
     },
     "industrial": {
       "n": 13,
-      "median_ape": 0.3789,
-      "ppe10": 0.231,
+      "median_ape": 0.3793,
+      "ppe10": 0.154,
       "ppe20": 0.308,
-      "median_ratio": 0.784,
-      "cod": 54.1,
-      "prd": 0.987,
-      "prb": 0.214
+      "median_ratio": 0.82,
+      "cod": 61.6,
+      "prd": 1.051,
+      "prb": 0.211
     },
     "multifamily": {
       "n": 256,
-      "median_ape": 0.3069,
-      "ppe10": 0.18,
-      "ppe20": 0.348,
-      "median_ratio": 0.933,
-      "cod": 56.4,
-      "prd": 1.729,
-      "prb": -0.182
+      "median_ape": 0.2887,
+      "ppe10": 0.188,
+      "ppe20": 0.352,
+      "median_ratio": 0.962,
+      "cod": 55.0,
+      "prd": 1.607,
+      "prb": -0.178
     },
     "office": {
       "n": 66,
-      "median_ape": 0.2673,
+      "median_ape": 0.3204,
       "ppe10": 0.182,
       "ppe20": 0.394,
-      "median_ratio": 1.06,
-      "cod": 38.5,
-      "prd": 1.187,
-      "prb": -0.055
+      "median_ratio": 1.112,
+      "cod": 37.0,
+      "prd": 1.155,
+      "prb": -0.034
     },
     "other": {
       "n": 18,
-      "median_ape": 0.4457,
-      "ppe10": 0.111,
+      "median_ape": 0.5493,
+      "ppe10": 0.167,
       "ppe20": 0.278,
-      "median_ratio": 1.328,
-      "cod": 67.7,
-      "prd": 0.919,
-      "prb": -0.106
+      "median_ratio": 1.483,
+      "cod": 65.3,
+      "prd": 1.077,
+      "prb": -0.186
     },
     "retail": {
       "n": 40,
-      "median_ape": 0.3856,
-      "ppe10": 0.175,
-      "ppe20": 0.3,
-      "median_ratio": 1.221,
-      "cod": 32.9,
-      "prd": 1.497,
-      "prb": -0.066
+      "median_ape": 0.3083,
+      "ppe10": 0.225,
+      "ppe20": 0.275,
+      "median_ratio": 1.214,
+      "cod": 34.8,
+      "prd": 1.521,
+      "prb": -0.06
     },
     "small_residential": {
       "n": 218,
-      "median_ape": 0.2268,
-      "ppe10": 0.197,
-      "ppe20": 0.44,
-      "median_ratio": 0.933,
-      "cod": 30.8,
-      "prd": 1.121,
-      "prb": -0.056
+      "median_ape": 0.2364,
+      "ppe10": 0.225,
+      "ppe20": 0.417,
+      "median_ratio": 0.968,
+      "cod": 31.2,
+      "prd": 1.125,
+      "prb": -0.061
     }
   },
   "gbm_with_assessment": {
     "all": {
-      "n": 627,
-      "median_ape": 0.2672,
-      "ppe10": 0.204,
-      "ppe20": 0.394,
-      "median_ratio": 0.957,
-      "cod": 42.3,
-      "prd": 1.22,
-      "prb": -0.066
+      "n": 623,
+      "median_ape": 0.2655,
+      "ppe10": 0.189,
+      "ppe20": 0.404,
+      "median_ratio": 0.997,
+      "cod": 41.9,
+      "prd": 1.187,
+      "prb": -0.052
     },
     "hotel": {
       "n": 12,
-      "median_ape": 0.1579,
+      "median_ape": 0.1268,
       "ppe10": 0.417,
-      "ppe20": 0.5,
-      "median_ratio": 0.984,
-      "cod": 23.8,
-      "prd": 1.14,
-      "prb": -0.052
+      "ppe20": 0.75,
+      "median_ratio": 0.957,
+      "cod": 19.8,
+      "prd": 1.115,
+      "prb": -0.087
     },
     "industrial": {
       "n": 13,
-      "median_ape": 0.2998,
-      "ppe10": 0.231,
+      "median_ape": 0.3388,
+      "ppe10": 0.077,
       "ppe20": 0.385,
-      "median_ratio": 0.872,
-      "cod": 48.3,
-      "prd": 0.935,
-      "prb": 0.213
+      "median_ratio": 0.87,
+      "cod": 47.7,
+      "prd": 1.009,
+      "prb": 0.176
     },
     "multifamily": {
       "n": 256,
-      "median_ape": 0.2862,
-      "ppe10": 0.18,
-      "ppe20": 0.367,
-      "median_ratio": 0.956,
-      "cod": 51.3,
-      "prd": 1.603,
-      "prb": -0.193
+      "median_ape": 0.2723,
+      "ppe10": 0.16,
+      "ppe20": 0.395,
+      "median_ratio": 0.955,
+      "cod": 52.5,
+      "prd": 1.54,
+      "prb": -0.169
     },
     "office": {
       "n": 66,
-      "median_ape": 0.2284,
-      "ppe10": 0.288,
-      "ppe20": 0.47,
-      "median_ratio": 1.037,
-      "cod": 37.2,
-      "prd": 1.134,
-      "prb": -0.038
+      "median_ape": 0.2983,
+      "ppe10": 0.167,
+      "ppe20": 0.364,
+      "median_ratio": 1.117,
+      "cod": 36.6,
+      "prd": 1.111,
+      "prb": -0.012
     },
     "other": {
       "n": 18,
-      "median_ape": 0.4804,
-      "ppe10": 0.056,
-      "ppe20": 0.167,
-      "median_ratio": 1.48,
-      "cod": 50.1,
-      "prd": 1.042,
-      "prb": -0.121
+      "median_ape": 0.5066,
+      "ppe10": 0.167,
+      "ppe20": 0.222,
+      "median_ratio": 1.49,
+      "cod": 57.4,
+      "prd": 1.053,
+      "prb": -0.138
     },
     "retail": {
       "n": 40,
-      "median_ape": 0.3256,
-      "ppe10": 0.1,
-      "ppe20": 0.375,
-      "median_ratio": 1.112,
-      "cod": 34.1,
-      "prd": 1.399,
-      "prb": -0.03
+      "median_ape": 0.31,
+      "ppe10": 0.275,
+      "ppe20": 0.35,
+      "median_ratio": 1.037,
+      "cod": 38.0,
+      "prd": 1.421,
+      "prb": -0.04
     },
     "small_residential": {
       "n": 218,
-      "median_ape": 0.2417,
-      "ppe10": 0.225,
-      "ppe20": 0.417,
-      "median_ratio": 0.919,
-      "cod": 30.9,
-      "prd": 1.13,
-      "prb": -0.068
+      "median_ape": 0.2421,
+      "ppe10": 0.211,
+      "ppe20": 0.436,
+      "median_ratio": 0.933,
+      "cod": 30.5,
+      "prd": 1.116,
+      "prb": -0.055
     }
   }
 }

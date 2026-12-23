@@ -9,9 +9,10 @@
 | price <= $10,000 | 39,449 | excluded |
 | no gross sqft | 160,187 | no $/sqft |
 | portfolio sale | 13,442 | excluded |
-| under $100/sqft | 1,752 | excluded |
-| $/sqft outside p1-p99 of asset class | 245 | excluded |
-| usable for $/sqft | 11,815 | 6.4% of rows |
+| condo unit with sqft | 5,284 | excluded |
+| under $100/sqft | 1,702 | excluded |
+| $/sqft outside p1-p99 of asset class | 139 | excluded |
+| usable for $/sqft | 6,687 | 3.6% of rows |
 
 ## PLUTO
 
@@ -21,4 +22,4 @@
 | PLUTO bad bbl | 0 | dropped |
 | not in PLUTO | 8,417 | kept |
 |   condo unit lots | 7,312 |  |
-| usable rows matched to PLUTO | 11,327 | 95.9% |
+| usable rows matched to PLUTO | 6,382 | 95.4% |

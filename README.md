@@ -6,14 +6,14 @@ First piece: valuation. DOF sales 2016-2025 joined to PLUTO lot data, a sales va
 
 ## Results (2025 holdout)
 
-Trained on 2016-2023, model size picked on 2024, refit on 2016-2024, scored on 627 market sales from 2025. The $100/sqft floor below was set after a first look at 2025, so this isn't a fully blind test.
+Trained on 2016-2023, model size picked on 2024, refit on 2016-2024, scored on 623 building sales from 2025. The $100/sqft floor below was set after a first look at 2025, so this isn't a fully blind test.
 
 | model | median abs % error | within 10% | within 20% | median ratio | COD | PRD |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| all-history median per asset class | 46.9% | 10.8% | 22.2% | | | |
-| comps (12-month neighborhood median) | 34.2% | 13.1% | 29.8% | 0.98 | 59.8 | 1.22 |
-| gradient boosting | **28.4%** | 18.2% | 38.0% | 0.96 | 45.4 | 1.28 |
-| gradient boosting + assessed value | 26.7% | 20.3% | 39.4% | 0.96 | 42.3 | 1.22 |
+| all-history median per asset class | 47.3% | 10.9% | 22.5% | | | |
+| comps (12-month neighborhood median) | 33.5% | 13.2% | 29.9% | 0.98 | 59.7 | 1.22 |
+| gradient boosting | **28.2%** | 19.9% | 36.9% | 0.99 | 45.1 | 1.25 |
+| gradient boosting + assessed value | 26.6% | 18.9% | 40.4% | 1.00 | 41.9 | 1.19 |
 
 Ratio = predicted / sale price. COD (coefficient of dispersion) is the spread of ratios around the median, in %. PRD above 1.00 means cheaper buildings get valued relatively higher than expensive ones. The assessor standard asks for a median ratio within 0.90-1.10 and a PRD close to 1.00; the dispersion here is far wider than assessment-grade. Public records alone don't get there: there's no rent, occupancy or lease data in them.
 
@@ -21,10 +21,10 @@ By asset class, median abs % error:
 
 | asset class | n | comps | gbm |
 | --- | ---: | ---: | ---: |
-| multifamily | 256 | 38.7% | 30.8% |
-| one-to-three family | 218 | 27.6% | 22.8% |
-| office | 66 | 33.7% | 27.3% |
-| retail | 40 | 48.5% | 39.5% |
+| multifamily | 256 | 38.7% | 28.9% |
+| one-to-three family | 218 | 27.6% | 23.6% |
+| office | 66 | 33.7% | 32.0% |
+| retail | 40 | 48.5% | 30.8% |
 
 The assessed value run is reported separately on purpose. PLUTO carries the current assessment roll, which postdates most training sales, so it partly leaks the answer.
 
@@ -44,10 +44,11 @@ Most Manhattan sale records can't be used to price a building per square foot:
 | no gross sqft (condo / co-op units) | 160,187 |
 | price at or under $10k (deed transfers) | 39,449 |
 | portfolio sales (one price on several lots) | 13,442 |
-| under $100/sqft (partial interests, wrong sqft) | 1,752 |
-| usable for $/sqft | 11,815 (6.4%) |
+| condo units with sqft | 5,284 |
+| under $100/sqft (partial interests, wrong sqft) | 1,702 |
+| usable for $/sqft | 6,687 (3.6%) |
 
-Checks overlap, so rows don't add up. The $10k floor alone misses a lot. 12% of the sales that passed it were below $100/sqft, down to $3/sqft, such as a 185,000 sqft office building recorded at $1.1M. Outlier cutoffs are fit on pre-2025 sales only. Full table in `reports/data_quality.md`.
+Checks overlap, so rows don't add up. The $10k floor alone misses a lot. 20% of the building sales that passed it were below $100/sqft, some under $10, such as a 185,000 sqft office building recorded at $1.1M. The 2018 file is the only one that lists sqft for most condo units, so without a separate check about 4,700 single apartments from that one year end up in the training data and make recent comps look far more useful than they are. Outlier cutoffs are fit on pre-2025 sales only. Full table in `reports/data_quality.md`.
 
 ## Limitations
 

@@ -1,26 +1,26 @@
 {
   "location":{
-    "mean_abs_log":0.264,
-    "approx_pct":30.2
+    "mean_abs_log":0.361,
+    "approx_pct":43.5
   },
   "use":{
-    "mean_abs_log":0.159,
-    "approx_pct":17.3
+    "mean_abs_log":0.204,
+    "approx_pct":22.6
   },
   "size":{
-    "mean_abs_log":0.146,
-    "approx_pct":15.7
-  },
-  "recent comps":{
-    "mean_abs_log":0.122,
-    "approx_pct":13.0
+    "mean_abs_log":0.144,
+    "approx_pct":15.5
   },
   "time":{
-    "mean_abs_log":0.102,
-    "approx_pct":10.7
+    "mean_abs_log":0.091,
+    "approx_pct":9.5
   },
   "age":{
-    "mean_abs_log":0.031,
-    "approx_pct":3.2
+    "mean_abs_log":0.028,
+    "approx_pct":2.9
+  },
+  "recent comps":{
+    "mean_abs_log":0.024,
+    "approx_pct":2.4
   }
 }

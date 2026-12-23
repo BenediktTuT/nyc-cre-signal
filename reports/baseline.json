@@ -2,27 +2,20 @@
   "as_of": "2025-12-31",
   "test_from": "2025-01-01",
   "comps": {
-    "coverage": 0.997,
-    "n_scored": 625,
-    "median_ape": 0.3418,
-    "within_10pct": 0.131,
-    "within_20pct": 0.298
+    "coverage": 1.0,
+    "n_scored": 623,
+    "median_ape": 0.3346,
+    "within_10pct": 0.132,
+    "within_20pct": 0.299
   },
   "naive": {
     "coverage": 1.0,
-    "n_scored": 627,
-    "median_ape": 0.4693,
-    "within_10pct": 0.108,
-    "within_20pct": 0.222
+    "n_scored": 623,
+    "median_ape": 0.4727,
+    "within_10pct": 0.109,
+    "within_20pct": 0.225
   },
   "by_asset_class": {
-    "condo_coop": {
-      "coverage": 0.5,
-      "n_scored": 2,
-      "median_ape": 0.4594,
-      "within_10pct": 0.0,
-      "within_20pct": 0.0
-    },
     "hotel": {
       "coverage": 1.0,
       "n_scored": 12,
