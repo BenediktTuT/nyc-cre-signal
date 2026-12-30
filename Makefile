@@ -19,3 +19,5 @@ export:
 
 test:
 	$(PY) -m unittest discover -s tests
+rents: ; $(PY) -m cresignal.dataset rents
+yield: ; $(PY) -m cresignal.modeling.rent_yield

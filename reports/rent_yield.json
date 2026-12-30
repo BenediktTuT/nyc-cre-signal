@@ -1,0 +1,183 @@
+{
+  "as_of": "2025-12-31",
+  "treasury_10y": 4.14,
+  "sales_used": 1646,
+  "areas": [
+    {
+      "area": "Washington Heights",
+      "n_sales": 12,
+      "gross_yield": 0.185,
+      "low": 0.169,
+      "high": 0.225,
+      "spread": 0.144
+    },
+    {
+      "area": "Hamilton Heights",
+      "n_sales": 24,
+      "gross_yield": 0.167,
+      "low": 0.133,
+      "high": 0.234,
+      "spread": 0.125
+    },
+    {
+      "area": "Central Harlem",
+      "n_sales": 41,
+      "gross_yield": 0.162,
+      "low": 0.089,
+      "high": 0.279,
+      "spread": 0.121
+    },
+    {
+      "area": "East Village",
+      "n_sales": 13,
+      "gross_yield": 0.158,
+      "low": 0.108,
+      "high": 0.205,
+      "spread": 0.117
+    },
+    {
+      "area": "Midtown West",
+      "n_sales": 13,
+      "gross_yield": 0.155,
+      "low": 0.088,
+      "high": 0.315,
+      "spread": 0.114
+    },
+    {
+      "area": "Gramercy Park",
+      "n_sales": 9,
+      "gross_yield": 0.126,
+      "low": 0.078,
+      "high": 0.198,
+      "spread": 0.084
+    },
+    {
+      "area": "Upper West Side",
+      "n_sales": 39,
+      "gross_yield": 0.118,
+      "low": 0.078,
+      "high": 0.187,
+      "spread": 0.077
+    },
+    {
+      "area": "Upper East Side",
+      "n_sales": 18,
+      "gross_yield": 0.105,
+      "low": 0.081,
+      "high": 0.162,
+      "spread": 0.063
+    },
+    {
+      "area": "Chelsea",
+      "n_sales": 19,
+      "gross_yield": 0.103,
+      "low": 0.085,
+      "high": 0.151,
+      "spread": 0.062
+    },
+    {
+      "area": "East Harlem",
+      "n_sales": 8,
+      "gross_yield": 0.094,
+      "low": 0.077,
+      "high": 0.131,
+      "spread": 0.052
+    },
+    {
+      "area": "West Village",
+      "n_sales": 23,
+      "gross_yield": 0.055,
+      "low": 0.033,
+      "high": 0.141,
+      "spread": 0.014
+    },
+    {
+      "area": "Greenwich Village",
+      "n_sales": 7,
+      "gross_yield": 0.047,
+      "low": 0.043,
+      "high": 0.123,
+      "spread": 0.006
+    }
+  ],
+  "rent_forecast": {
+    "2012-2021": {
+      "no change": {
+        "median_error": 0.0555,
+        "p10": -0.17,
+        "p90": 0.116,
+        "n": 3715
+      },
+      "last year again": {
+        "median_error": 0.0828,
+        "p10": -0.217,
+        "p90": 0.205,
+        "n": 3715
+      },
+      "Manhattan trend": {
+        "median_error": 0.0628,
+        "p10": -0.231,
+        "p90": 0.162,
+        "n": 3715
+      },
+      "half of last year": {
+        "median_error": 0.0648,
+        "p10": -0.186,
+        "p90": 0.15,
+        "n": 3715
+      }
+    },
+    "2022-2025": {
+      "no change": {
+        "median_error": 0.0489,
+        "p10": -0.125,
+        "p90": 0.032,
+        "n": 1458
+      },
+      "last year again": {
+        "median_error": 0.0779,
+        "p10": -0.11,
+        "p90": 0.307,
+        "n": 1458
+      },
+      "Manhattan trend": {
+        "median_error": 0.0743,
+        "p10": -0.084,
+        "p90": 0.329,
+        "n": 1458
+      },
+      "half of last year": {
+        "median_error": 0.0563,
+        "p10": -0.108,
+        "p90": 0.144,
+        "n": 1458
+      }
+    }
+  },
+  "regulation_gap": {
+    "n_old_large": 1277,
+    "n_small": 334,
+    "yield_old_large": 0.1081,
+    "yield_small": 0.05,
+    "yield_6_to_10": 0.0972,
+    "n_6_to_10": 528,
+    "extra": 0.64,
+    "ci95": [
+      0.525,
+      0.766
+    ]
+  },
+  "backtest": {
+    "years": [
+      2016,
+      2024
+    ],
+    "areas_per_split": 63,
+    "rank_corr": -0.003,
+    "ci95": [
+      -0.145,
+      0.172
+    ],
+    "rank_corr_naive": 0.456
+  }
+}

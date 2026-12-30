@@ -2,6 +2,7 @@
 import csv
 import io
 import os
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -72,6 +73,15 @@ def fetch_all(token: str | None = None) -> None:
         fetch(name, token=token)
 
 
+RENT_FILES = """Two files to download by hand into data/raw/:
+  streeteasy_rent.csv  https://streeteasy.com/blog/data-dashboard/  median asking rent, all apartments
+                       (the site's terms don't allow automated downloads)
+  treasury_10y.csv     https://fred.stlouisfed.org/series/DGS10  Download > CSV"""
+
+
 if __name__ == "__main__":
     load_env()
-    fetch_all(os.environ.get("NYC_APP_TOKEN"))
+    if "rents" in sys.argv:
+        print(RENT_FILES)
+    else:
+        fetch_all(os.environ.get("NYC_APP_TOKEN"))

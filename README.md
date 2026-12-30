@@ -56,6 +56,32 @@ Most Manhattan sale records can't be used to price a building per square foot:
 
 Checks overlap, so rows don't add up. The $10k floor alone misses a lot. 20% of the building sales that passed it were below $100/sqft, some under $10, such as a 185,000 sqft office building recorded at $1.1M. The 2018 file is the only one that lists sqft for most condo units, so without a separate check about 4,700 single apartments from that one year end up in the training data and make recent comps look far more useful than they are. Outlier cutoffs are fit on pre-2025 sales only. Full table in `reports/data_quality.md`.
 
+## Rent yield
+
+Second piece: what would a rental building earn if every apartment paid the asking rent, next to the 10-year Treasury? The yield is the area's median asking rent times 12, over the sale price per apartment. It covers buildings with at least 4 apartments and no shops, in the areas where DOF and StreetEasy neighborhoods line up: 1,646 sales since 2016. The current figures below use December 2025 rents, sales from 2024 and 2025, and a Treasury rate of 4.14%.
+
+On paper it looks far too good: 5% in Greenwich Village, 16% to 19% from Central Harlem up to Washington Heights. A large part of that isn't income anyone collects:
+
+| 2016-2025 | sales | median paper yield |
+| --- | ---: | ---: |
+| 6+ apartments, built before 1974 | 1,277 | 10.8% |
+| 4-5 apartments | 334 | 5.0% |
+
+The first group is the type that is usually rent-stabilized, the second mostly isn't. In the same area and year and at the same apartment size, the first shows a paper yield 64% higher (95% interval 52% to 77%). The jump sits right at the sixth apartment, where stabilization starts: buildings with 6 to 10 units show 9.7%. Stabilized tenants pay less than the asking rent, buyers know that, and the lower price turns into a yield that doesn't exist. The records don't say which apartments are stabilized, so building age and size stand in for it.
+
+**Forecasting rents.** Median error of a 12-month forecast, all areas and starting months:
+
+| | 2012-2021 | 2022-2025 |
+| --- | ---: | ---: |
+| no change | 5.5% | 4.9% |
+| half of last year's change again | 6.5% | 5.6% |
+| Manhattan's last-year change | 6.3% | 7.4% |
+| last year's change again | 8.3% | 7.8% |
+
+Assuming nothing changes beats every trend rule, so the yields use the current rent and no forecast.
+
+**As a signal.** Areas with a high paper yield don't see faster price growth the year after: rank correlation 0.00 (95% interval -0.14 to 0.17). With the same sales on both sides it reads 0.46, the same trap as above. That is why this isn't combined with the valuation signal into one score.
+
 ## Limitations
 
 - No income data. Commercial value is mostly income, so this is a ceiling on what public records can do.
@@ -71,6 +97,8 @@ pip install -r requirements.txt
 make baseline                 # download, clean, comps baseline, signal
 make model                    # gradient boosting, ratio study, drivers
 make backtest                 # signal vs next-year prices
+make rents                    # says which two files to download by hand
+make yield                    # rent yields, forecast rules, yield as a signal
 make export                   # dashboard.json and city.bin for the web page
 make test
 ```
@@ -79,12 +107,14 @@ make test
 
 ```
 cresignal/              dataset.py, clean.py, pipeline.py, city.py, export.py
-cresignal/modeling/     baseline.py, features.py, gbm.py, metrics.py, explain.py, backtest.py
+cresignal/modeling/     baseline.py, features.py, gbm.py, metrics.py, explain.py, backtest.py, rent_yield.py
 data/raw/               API downloads (not committed)
 data/interim/           cleaned sales, test predictions (not committed)
 data/processed/         valuation_signal.json, dashboard.json, city.bin
-reports/                data_quality.md, baseline.json, model.json, drivers.json, backtest.json, figures/
+reports/                data_quality.md, baseline.json, model.json, drivers.json, backtest.json, rent_yield.json, figures/
 notebooks/              exploration
 ```
 
-Sources: NYC DOF Citywide Annualized Sales (`w2pb-icbu`), MapPLUTO (`64uk-42ks`). Ratio statistics follow the IAAO Standard on Ratio Studies. Not investment advice.
+Sources: NYC DOF Citywide Annualized Sales (`w2pb-icbu`), MapPLUTO (`64uk-42ks`), [StreetEasy Data Dashboard](https://streeteasy.com/blog/data-dashboard/) (median asking rent, downloaded by hand and not redistributed here, Data Provided by Zillow Group), Board of Governors of the Federal Reserve System, 10-year Treasury yield, retrieved from [FRED](https://fred.stlouisfed.org/series/DGS10) (`DGS10`). Ratio statistics follow the IAAO Standard on Ratio Studies. Not investment advice.
+
+The MIT license covers the code. The data belongs to its sources and comes with their terms.
